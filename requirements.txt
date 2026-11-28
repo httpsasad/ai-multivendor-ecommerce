@@ -1,0 +1,12 @@
+# Root copy of backend/requirements.txt, for reference.
+# The authoritative copy lives in backend/requirements.txt.
+fastapi
+uvicorn[standard]
+sqlalchemy
+pydantic>=2
+PyJWT
+scikit-learn
+numpy
+python-multipart
+httpx
+pytest

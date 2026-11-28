@@ -1,0 +1,10 @@
+fastapi
+uvicorn[standard]
+sqlalchemy
+pydantic>=2
+PyJWT
+scikit-learn
+numpy
+python-multipart
+httpx
+pytest

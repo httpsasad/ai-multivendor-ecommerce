@@ -1,0 +1,11 @@
+{
+  "name": "ai-multivendor-ecommerce",
+  "private": true,
+  "scripts": {
+    "build": "npm --prefix frontend run build",
+    "dev": "npm --prefix frontend run dev",
+    "install:frontend": "npm --prefix frontend install"
+  },
+  "version": "1.0.0",
+  "description": "Root scripts for the AI multi-vendor e-commerce platform; frontend lives in frontend/ (its own package, no workspaces, so npm install there stays local)."
+}
