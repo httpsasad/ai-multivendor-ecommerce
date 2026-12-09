@@ -50,6 +50,48 @@ machine-learning service.
   demo accounts with one-click fill on the login page.
 - **Analytics:** overview and top-products endpoints surfaced in the admin panel.
 
+## DukaanAgent — CPCX 2026 demo (agentic-AI store manager)
+
+Built on top of this platform for **CPCX — Connected Pakistan Conference &
+Expo 2026 (18–20 Dec, Islamabad)**. A seller photographs a product → gets a
+bilingual listing → a Roman Urdu sales agent answers customers, confirms COD
+orders, flags risky COD orders and books a courier → dashboard shows orders,
+margin and returns prevented. Open the app and click **🤖 DukaanAgent** in the
+header (no Flutter app in this repo — the demo is web + API).
+
+**Honest labels (shown in the UI and API responses):**
+- Listing generation is a **local heuristic demo** (keyword + category-average
+  price) — **no live vision/LLM call** (no API key is configured).
+- The courier slip is a **DEMO slip** — no real booking, no courier API call.
+- COD risk is a **documented rule-based score**, not a trained model.
+- Dashboard margin (20% assumed) and "returns prevented" are **estimates**.
+
+**Run the DukaanAgent demo:**
+
+```bash
+# backend (from project root)
+python -m venv venv && source venv/bin/activate
+pip install -r backend/requirements.txt
+uvicorn backend.main:app --reload --port 8000   # http://localhost:8000/docs
+# frontend (new terminal)
+cd frontend && npm install && npm run dev       # http://localhost:5173
+```
+
+Log in as seller (`seller@demo.com` / `Seller123!`), open **DukaanAgent**,
+click **"12 Pakistani products seed karein"**, then run the 3 steps. Pitch
+material: `cpcx/PITCH.md`, `cpcx/DEMO_SCRIPT.md`, `cpcx/CHECKLIST.md`.
+
+| Method | Endpoint | Auth | Description |
+|---|---|---|---|
+| GET | `/api/dukaanagent` | — | Feature info + honest labels |
+| POST | `/api/dukaanagent/listing/generate` | — | Photo (multipart, ≤5 MB) + hint → bilingual listing draft |
+| POST | `/api/dukaanagent/chat` | — | Roman Urdu sales-agent chat over live inventory |
+| POST | `/api/dukaanagent/cod-risk` | — | COD risk score (green/amber/red + reasons) |
+| POST | `/api/dukaanagent/cod/confirm` | — | Confirm COD order → real order + risk assessment + DEMO courier slip |
+| POST | `/api/dukaanagent/seed-pakistani` | Seller/Admin | Seed 12 Pakistani demo products (PKR, idempotent) |
+| GET | `/api/dukaanagent/demo-products` | — | List the demo-store products |
+| GET | `/api/dukaanagent/dashboard` | Seller/Admin | DukaanAgent orders / revenue / est. margin / returns prevented |
+
 ## Tech stack
 
 | Layer | Technology |

@@ -94,11 +94,31 @@ class Order(Base):
     shipping_address = Column(Text, nullable=True)
     payment_method = Column(String, nullable=True)
     payment_status = Column(String, default="unpaid", nullable=False)  # unpaid | paid
+    # DukaanAgent: which surface created the order ("web" | "dukaanagent").
+    source = Column(String, default="web", nullable=False)
     created_at = Column(DateTime, default=datetime.utcnow)
     updated_at = Column(DateTime, default=datetime.utcnow, onupdate=datetime.utcnow)
 
     user = relationship("User", back_populates="orders")
     items = relationship("OrderItem", back_populates="order", cascade="all, delete-orphan")
+    risk_assessments = relationship("CodRiskAssessment", back_populates="order")
+
+
+class CodRiskAssessment(Base):
+    """DukaanAgent COD risk check stored per order (rule-based demo score)."""
+
+    __tablename__ = "cod_risk_assessments"
+
+    id = Column(Integer, primary_key=True, index=True)
+    order_id = Column(Integer, ForeignKey("orders.id"), nullable=True)
+    score = Column(Integer, nullable=False)
+    level = Column(String, nullable=False)  # green | amber | red
+    reasons = Column(Text, nullable=True)  # JSON list of reason strings
+    city = Column(String, nullable=True)
+    phone_last4 = Column(String, nullable=True)
+    created_at = Column(DateTime, default=datetime.utcnow)
+
+    order = relationship("Order", back_populates="risk_assessments")
 
 
 class OrderItem(Base):

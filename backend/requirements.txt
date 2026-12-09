@@ -8,3 +8,4 @@ numpy
 python-multipart
 httpx
 pytest
+Pillow  # DukaanAgent: read uploaded product-photo dimensions

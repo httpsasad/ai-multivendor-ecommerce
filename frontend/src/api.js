@@ -55,6 +55,27 @@ function qs(params = {}) {
   return s ? `?${s}` : ''
 }
 
+// Multipart (FormData) request — used by DukaanAgent photo upload.
+async function requestForm(path, formData, { auth = false } = {}) {
+  const headers = {}
+  if (auth) {
+    const token = getToken()
+    if (token) headers.Authorization = `Bearer ${token}`
+  }
+  const res = await fetch(`${API_BASE}${path}`, { method: 'POST', headers, body: formData })
+  let data = null
+  try { data = await res.json() } catch { /* empty / non-JSON body */ }
+  if (!res.ok) {
+    const detail = data?.detail
+    const message = typeof detail === 'string' ? detail : (data?.message || `Request failed (${res.status})`)
+    const err = new Error(message)
+    err.status = res.status
+    err.data = data
+    throw err
+  }
+  return data
+}
+
 // --- Auth ---
 export const authApi = {
   register: (payload) => request('/api/auth/register', { method: 'POST', body: payload }),
@@ -114,6 +135,18 @@ export const mlApi = {
   forYou: () => request('/api/ml/recommendations/for-you', { auth: true }),
   trending: () => request('/api/ml/trending'),
   priceTrend: (product_id) => request(`/api/ml/price-trend/${product_id}`),
+}
+
+// --- DukaanAgent (CPCX 2026 demo) ---
+export const dukaanApi = {
+  info: () => request('/api/dukaanagent'),
+  generateListing: (formData) => requestForm('/api/dukaanagent/listing/generate', formData),
+  chat: (payload) => request('/api/dukaanagent/chat', { method: 'POST', body: payload }),
+  codRisk: (payload) => request('/api/dukaanagent/cod-risk', { method: 'POST', body: payload }),
+  confirmCod: (payload) => request('/api/dukaanagent/cod/confirm', { method: 'POST', body: payload }),
+  seedPakistani: () => request('/api/dukaanagent/seed-pakistani', { method: 'POST', auth: true }),
+  dashboard: () => request('/api/dukaanagent/dashboard', { auth: true }),
+  demoProducts: () => request('/api/dukaanagent/demo-products'),
 }
 
 export { API_BASE }

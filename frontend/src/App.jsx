@@ -6,13 +6,14 @@ import Cart from './pages/Cart.jsx'
 import Checkout from './pages/Checkout.jsx'
 import Orders from './pages/Orders.jsx'
 import SellerDashboard from './pages/SellerDashboard.jsx'
+import DukaanAgent from './pages/DukaanAgent.jsx'
 import AdminPanel from './pages/AdminPanel.jsx'
 import Login from './pages/Login.jsx'
 import Register from './pages/Register.jsx'
 import { cartApi, getUser, logout as clearAuth } from './api.js'
 
 // State-based navigation (no react-router, per spec).
-// Views: home | product | cart | checkout | orders | seller | admin | login | register
+// Views: home | product | cart | checkout | orders | seller | admin | login | register | dukaan-agent
 export default function App() {
   const [view, setView] = useState('home')
   const [user, setUser] = useState(() => getUser())
@@ -98,6 +99,7 @@ export default function App() {
         {view === 'checkout' && <Checkout onOrderCreated={() => navigate('orders')} onBack={() => navigate('cart')} user={user} />}
         {view === 'orders' && <Orders onOpenProduct={(id) => navigate('product', { productId: id })} />}
         {view === 'seller' && <SellerDashboard user={user} onOpenProduct={(id) => navigate('product', { productId: id })} />}
+        {view === 'dukaan-agent' && <DukaanAgent user={user} />}
         {view === 'admin' && <AdminPanel user={user} />}
         {view === 'login' && <Login onAuth={handleAuth} onGoRegister={() => navigate('register')} />}
         {view === 'register' && <Register onAuth={handleAuth} onGoLogin={() => navigate('login')} />}

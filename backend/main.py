@@ -5,7 +5,7 @@ from fastapi.middleware.cors import CORSMiddleware
 
 from .database import Base, SessionLocal, engine
 from .models import Product
-from .routers import admin, analytics, auth, cart, ml, orders, products, seller, shops
+from .routers import admin, analytics, auth, cart, dukaanagent, ml, orders, products, seller, shops
 from .seed import seed_db
 
 
@@ -40,6 +40,7 @@ app.include_router(seller.router, prefix="/api/seller", tags=["seller"])
 app.include_router(admin.router, prefix="/api/admin", tags=["admin"])
 app.include_router(analytics.router, prefix="/api/analytics", tags=["analytics"])
 app.include_router(ml.router, prefix="/api/ml", tags=["ml"])
+app.include_router(dukaanagent.router, prefix="/api/dukaanagent", tags=["dukaanagent"])
 
 
 @app.get("/health")

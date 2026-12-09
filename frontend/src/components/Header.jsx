@@ -23,6 +23,7 @@ export default function Header({ user, cartCount, view, onNavigate, onSearch }) 
         </form>
         <nav className="nav">
           <button onClick={() => onNavigate('home')}>Home</button>
+          <button onClick={() => onNavigate('dukaan-agent')}>🤖 DukaanAgent</button>
           <button onClick={() => onNavigate('cart')}>Cart ({cartCount})</button>
           {user && <button onClick={() => onNavigate('orders')}>Orders</button>}
           {(role === 'seller' || role === 'admin') && <button onClick={() => onNavigate('seller')}>Seller</button>}
