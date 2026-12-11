@@ -202,8 +202,39 @@ These are seeded by the backend; the login page also offers one-click fill.
 
 ## Screenshots
 
-> Placeholder — no screenshots yet. Add images here once the app is running
-> (home / product detail / cart / seller dashboard / admin panel).
+Real screenshots of the running app — demo data only (logged in as seller
+`seller@demo.com`, 12 seeded Pakistani demo products, demo COD order).
+No real customers, orders or payments.
+
+### Marketplace
+
+![Marketplace homepage — product grid with AI recommendations](screenshots/homepage.png)
+
+### DukaanAgent — CPCX 2026 demo
+
+Step 1 — photo se listing (heuristic demo — no live vision/LLM call):
+
+![DukaanAgent Step 1 — photo-to-listing](screenshots/dukaanagent-listing.png)
+
+Step 2 — Roman Urdu sales-agent chat:
+
+![DukaanAgent Step 2 — Roman Urdu sales-agent chat](screenshots/dukaanagent-chat.png)
+
+Step 2 — COD order confirm with risk score + DEMO courier slip:
+
+![DukaanAgent Step 2 — COD confirm, GREEN risk, DEMO courier slip](screenshots/dukaanagent-cod.png)
+
+Step 3 — seller dashboard (orders / revenue / est. margin):
+
+![DukaanAgent Step 3 — seller dashboard](screenshots/dashboard.png)
+
+Seller dashboard (platform):
+
+![Seller dashboard](screenshots/seller-dashboard.png)
+
+Full DukaanAgent page (all three steps):
+
+![DukaanAgent full page](screenshots/dukaanagent-full.png)
 
 ## Project structure
 
